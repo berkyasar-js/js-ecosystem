@@ -127,7 +127,7 @@ export default function AgencyOffice() {
   const effectiveView = no3d ? 'list' : view;
   return (
     <>
-      <PageHeader title="Ajans Ofisi" eyebrow="ZEKÂ" sub="283 uzman AI rolü tek ofiste: bir rolü projeye görevlendir, çalışırken ofiste izle." />
+      <PageHeader title="Ajans Ofisi" eyebrow="ZEKÂ" sub={`Jobs Studio’nun ${AGENCY_ROSTER.length} uzman AI ekip üyesi, ${DIVISIONS.length} departman: bir rolü projeye görevlendir, çalışırken ofiste izle.`} />
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Rol" value={AGENCY_ROSTER.length} hint={`${DIVISIONS.length} bölüm`} />
         <Stat label="Şu an çalışan" value={counts.working} tone={counts.working ? 'ok' : undefined} />

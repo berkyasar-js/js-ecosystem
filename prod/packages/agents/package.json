@@ -2,7 +2,7 @@
   "name": "@jscore/agents",
   "version": "0.1.0",
   "private": true,
-  "description": "Ajan orkestrasyonu: Agency kadrosu (283 rol), rol promptları, çalıştırma kaydı ve etkinlik çözümü. Bağımsız paketlenebilir (agent-orchestrator).",
+  "description": "Ajan orkestrasyonu: Jobs Studio için Türkiye'ye uyarlanmış ajans kadrosu (101 rol, 15 departman), rol promptları, çalıştırma kaydı ve etkinlik çözümü. Bağımsız paketlenebilir (agent-orchestrator).",
   "exports": {
     ".": "./src/index.ts",
     "./server": "./src/server.ts"

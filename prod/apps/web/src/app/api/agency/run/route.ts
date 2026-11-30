@@ -25,7 +25,7 @@ const bodySchema = z.object({
 });
 
 /**
- * Bir Agency rolünü proje bağlamında çalıştırır. Kayıt `agent_runs`'a `agent='agency:<slug>'` olarak yazılır
+ * Bir Ajans Ofisi rolünü proje bağlamında çalıştırır. Kayıt `agent_runs`'a `agent='agency:<slug>'` olarak yazılır
  * (aylık maliyet tavanına dahil; ofis görünümü bu satırlardan beslenir). Demo / anahtarsız modda model çağrısı yapılmaz.
  */
 export async function POST(req: Request) {

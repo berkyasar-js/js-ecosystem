@@ -1,6 +1,6 @@
 /**
  * @jscore/agents — ajan orkestrasyonu, saf çekirdek (istemci + sunucu + test).
- * Kadro `.claude/agents` altındaki Agency rollerinden üretilir (scripts/gen.mjs → roster.json).
+ * Kadro `.claude/agents` altındaki rollerden üretilir (scripts/gen.mjs → roster.json): Jobs Studio için Türkiye'ye uyarlanmış ajans kadrosu.
  * Çalıştırmalar yeni tablo gerektirmez: `agent_runs.agent = 'agency:<slug>'`, bağlam `input` içinde.
  */
 import rosterJson from './roster.json';
@@ -10,26 +10,23 @@ export const AGENCY_ROSTER = rosterJson as AgencyRole[];
 export const agencyRole = (slug: string): AgencyRole | undefined => AGENCY_ROSTER.find((r) => r.slug === slug);
 
 export interface DivisionDef { id: string; label: string; color: string }
-/** Bölümler (kaynak depodaki klasörler); renkler 3B ofiste halı / avatar rengi. */
+/** Bölümler: Jobs Studio'nun ajans departmanları (sıra = 3B ofisteki oda sırası); renkler halı / avatar rengi. */
 export const DIVISIONS: DivisionDef[] = [
-  { id: 'engineering', label: 'Mühendislik', color: '#4f8cff' },
-  { id: 'specialized', label: 'Uzmanlık', color: '#8c7bff' },
-  { id: 'marketing', label: 'Pazarlama', color: '#ff8a3d' },
-  { id: 'game-development', label: 'Oyun Geliştirme', color: '#c56bff' },
-  { id: 'gis', label: 'CBS & Harita', color: '#2fc9b5' },
-  { id: 'security', label: 'Güvenlik', color: '#ff5d6c' },
-  { id: 'design', label: 'Tasarım', color: '#ff6fb5' },
-  { id: 'sales', label: 'Satış', color: '#35c98a' },
-  { id: 'testing', label: 'Test & Kalite', color: '#f5b83d' },
-  { id: 'paid-media', label: 'Ücretli Medya', color: '#e8cf3a' },
-  { id: 'project-management', label: 'Proje Yönetimi', color: '#3db8f5' },
-  { id: 'academic', label: 'Akademik', color: '#a98cff' },
-  { id: 'product', label: 'Ürün', color: '#e274f0' },
-  { id: 'spatial-computing', label: 'Uzamsal Bilişim', color: '#36d3e6' },
-  { id: 'support', label: 'Destek', color: '#9bd64a' },
-  { id: 'finance', label: 'Finans', color: '#4ad68f' },
-  { id: 'healthcare', label: 'Sağlık', color: '#3fc9c0' },
-  { id: 'research', label: 'Araştırma', color: '#9a7bff' },
+  { id: 'strateji', label: 'Strateji & Araştırma', color: '#9a7bff' },
+  { id: 'kreatif', label: 'Kreatif', color: '#ff8a3d' },
+  { id: 'tasarim', label: 'Tasarım', color: '#ff6fb5' },
+  { id: 'produksiyon', label: 'Prodüksiyon & AI Video', color: '#c56bff' },
+  { id: 'dijital', label: 'Dijital & Sosyal Medya', color: '#ff5d6c' },
+  { id: 'arama', label: 'Arama & AI Görünürlüğü', color: '#2fc9b5' },
+  { id: 'medya', label: 'Medya', color: '#e8cf3a' },
+  { id: 'eticaret', label: 'E-Ticaret & Pazaryeri', color: '#f5b83d' },
+  { id: 'olcumleme', label: 'Ölçümleme & Analitik', color: '#36d3e6' },
+  { id: 'satis', label: 'Yeni İş & Müşteri İlişkileri', color: '#35c98a' },
+  { id: 'proje', label: 'Proje & Stüdyo Yönetimi', color: '#3db8f5' },
+  { id: 'teknoloji', label: 'Web & AI Teknoloji', color: '#4f8cff' },
+  { id: 'uyum', label: 'Hukuk, Mevzuat & KVKK', color: '#e274f0' },
+  { id: 'finans', label: 'Finans', color: '#4ad68f' },
+  { id: 'operasyon', label: 'Operasyon & İK', color: '#9bd64a' },
 ];
 const FALLBACK_DIVISION: DivisionDef = { id: 'other', label: 'Diğer', color: '#8c93ff' };
 export const divisionOf = (id: string): DivisionDef => DIVISIONS.find((d) => d.id === id) ?? { ...FALLBACK_DIVISION, id };

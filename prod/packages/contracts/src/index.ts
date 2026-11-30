@@ -83,9 +83,9 @@ export const MODULES: ModuleDef[] = [
   M('dashboards', 'Panolar', 'intel', 'dashboards', 'Görev, gecikme, iş yükü, marka sağlığı, onay ve ajan maliyeti grafikleri.', true),
   M('requests', 'Talepler', 'work', 'requests', 'İş talepleri (hata, fikir, brief, müşteri): triyaj ve göreve dönüştürme.', true),
   M('workload', 'İş yükü', 'people', 'workload', 'Kişi başına haftalık kapasite, planlanan iş ve gecikmeler.', true),
-  /* Ajans Ofisi: Agency kadrosu (283 uzman AI rolü) */
+  /* Ajans Ofisi: Jobs Studio AI kadrosu (101 rol, 15 departman; Türkiye uyarlaması) */
   M('aihub', 'AI Çalışma Alanı', 'intel', 'aihub', 'Claude, ChatGPT ve Gemini tek ekranda; rolüne ve kapsamına göre bağlamla.', true, 'ai'),
-  M('agency', 'Ajans Ofisi', 'intel', 'agency', '283 uzman AI rolü: 3B ofis, projeye görevlendirme ve canlı çalışma görünümü.', true),
+  M('agency', 'Ajans Ofisi', 'intel', 'agency', 'Türkiye pazarına uyarlanmış 101 uzman AI ekip üyesi: 3B ofis, projeye görevlendirme ve canlı çalışma görünümü.', true),
 ];
 export const GROUP_LABELS: Record<ModuleGroup, string> = {
   main: 'ANA MENÜ', work: 'AJANS OPERASYONU', creative: 'ÜRETİM & MEDYA', people: 'İNSAN & MÜŞTERİ', intel: 'ZEKÂ', manage: 'YÖNETİM & SİSTEM', hidden: '',

@@ -10,9 +10,11 @@ const run = (slug: string, created_at: string, project_id: string | null = 'p1',
   toAgencyRun({ id: `${slug}-${created_at}`, agent: agencyAgentId(slug), input: { project_id, brief: 'iş', by: 'BY' }, output: { text: 'çıktı' }, status, created_at, cost_usd: '0.01' })!;
 
 describe('Ajans Ofisi — kadro', () => {
-  it('283 rol, benzersiz slug, hepsi tanımlı bir bölümde ve promptu var', () => {
-    expect(AGENCY_ROSTER).toHaveLength(283);
-    expect(new Set(AGENCY_ROSTER.map((r) => r.slug)).size).toBe(283);
+  it('101 rol, 15 departman, benzersiz slug, hepsi tanımlı bir bölümde ve promptu var', () => {
+    expect(AGENCY_ROSTER).toHaveLength(101);
+    expect(DIVISIONS).toHaveLength(15);
+    expect(new Set(AGENCY_ROSTER.map((r) => r.slug)).size).toBe(101);
+    for (const d of DIVISIONS) expect(AGENCY_ROSTER.some((r) => r.division === d.id), d.id).toBe(true);
     const ids = new Set(DIVISIONS.map((d) => d.id));
     for (const r of AGENCY_ROSTER) {
       expect(ids.has(r.division), r.slug).toBe(true);
@@ -21,10 +23,23 @@ describe('Ajans Ofisi — kadro', () => {
     }
     expect(agencyPrompt('yok-boyle-rol')).toBeNull();
   });
+  it('Türkiye uyarlaması: Türkçe ad, her rolde Jobs Studio bölümü, Türkiye dışına özgü roller yok', () => {
+    for (const r of AGENCY_ROSTER) {
+      const body = agencyPrompt(r.slug)!;
+      expect(r.slug.startsWith('tr-') || body.includes('Jobs Studio · Türkiye Uyarlaması'), r.slug).toBe(true);
+      expect(body.includes('Jobs Studio'), r.slug).toBe(true);
+    }
+    const banned = /(^|-)(douyin|weibo|xiaohongshu|bilibili|kuaishou|zhihu|wechat|baidu|china|unity|unreal|godot|roblox|gis|solidity|fedramp)(-|$)/;
+    expect(AGENCY_ROSTER.filter((r) => banned.test(r.slug)).map((r) => r.slug)).toEqual([]);
+    for (const slug of ['tr-kreatif-direktor', 'tr-metin-yazari', 'tr-sanat-yonetmeni', 'tr-reklam-mevzuati', 'tr-pazaryeri-operatoru', 'tr-influencer-pazarlama', 'tr-medya-planlama', 'tr-ai-video-yonetmeni']) {
+      expect(AGENCY_ROSTER.some((r) => r.slug === slug), slug).toBe(true);
+    }
+  });
   it('arama ad / açıklama / bölüm etiketinde çalışır', () => {
-    expect(searchRoster('reality checker', null).map((r) => r.slug)).toContain('testing-reality-checker');
-    expect(searchRoster('', 'research')).toHaveLength(1);
-    expect(searchRoster('güvenlik', null).length).toBeGreaterThanOrEqual(12);
+    expect(searchRoster('metin yazarı', null).map((r) => r.slug)).toContain('tr-metin-yazari');
+    expect(searchRoster('', 'uyum').map((r) => r.slug)).toContain('tr-reklam-mevzuati');
+    expect(searchRoster('kvkk', null).length).toBeGreaterThanOrEqual(1);
+    expect(searchRoster('pazaryeri', null).map((r) => r.slug)).toContain('tr-pazaryeri-operatoru');
     expect(searchRoster('zzzz-yok', null)).toHaveLength(0);
   });
 });
@@ -34,8 +49,8 @@ describe('Ajans Ofisi — yerleşim', () => {
   it('her role bir masa, bölüm başına bir oda', () => {
     expect(layout.rooms).toHaveLength(DIVISIONS.length);
     const seats = layout.rooms.flatMap((r) => r.seats);
-    expect(seats).toHaveLength(283);
-    expect(new Set(seats.map((s) => s.slug)).size).toBe(283);
+    expect(seats).toHaveLength(101);
+    expect(new Set(seats.map((s) => s.slug)).size).toBe(101);
   });
   it('masalar kendi odasının içinde, odalar çakışmıyor, masalar üst üste değil', () => {
     for (const r of layout.rooms) for (const s of r.seats) {
@@ -48,7 +63,7 @@ describe('Ajans Ofisi — yerleşim', () => {
       expect(apart, `${a.division} × ${b.division}`).toBe(true);
     }
     const keys = layout.rooms.flatMap((r) => r.seats.map((s) => `${s.x.toFixed(2)}:${s.z.toFixed(2)}`));
-    expect(new Set(keys).size).toBe(283);
+    expect(new Set(keys).size).toBe(101);
   });
   it('deterministik', () => { expect(officeLayout(AGENCY_ROSTER)).toEqual(layout); });
 });
@@ -91,6 +106,8 @@ describe('Ajans Ofisi — çıktı ve katalog', () => {
     expect(s.startsWith('ROL')).toBe(true);
     expect(s).toContain('Proje: Lansman · Görev: Metin');
     expect(s).toContain('yalnızca metin üret');
+    expect(s).toContain('JOBS STUDIO ÇERÇEVESİ');
+    expect(s).toContain('İYS');
   });
   it('modül kataloğunda ve Ekip grubunda; müşteri rolleri erişemez', () => {
     expect(MODULES.find((m) => m.id === 'agency')).toMatchObject({ slug: 'agency', live: true });
@@ -115,13 +132,14 @@ describe('Ajans Ofisi — tiplemeler', () => {
   it('her rolün deterministik bir tiplemesi var; 12 tiplemenin hepsi kullanılıyor', () => {
     const used = new Set(AGENCY_ROSTER.map((r) => personaFor(r).id));
     expect(used.size).toBe(12);
-    expect(personaFor({ slug: 'testing-reality-checker', division: 'testing' }).id).toBe('quality');
-    expect(personaFor({ slug: 'chief-financial-officer', division: 'specialized' }).id).toBe('finance');
-    expect(personaFor({ slug: 'customer-service', division: 'specialized' }).id).toBe('operations');
+    expect(personaFor({ slug: 'paid-media-tracking-specialist', division: 'olcumleme' }).id).toBe('quality');
+    expect(personaFor({ slug: 'finance-fpa-analyst', division: 'finans' }).id).toBe('finance');
+    expect(personaFor({ slug: 'tr-metin-yazari', division: 'kreatif' }).id).toBe('creative');
+    expect(personaFor({ slug: 'tr-ai-video-yonetmeni', division: 'produksiyon' }).id).toBe('artist');
     expect(personaFor({ slug: 'x', division: 'bilinmeyen' }).id).toBe('operations');
   });
   it('elle seçim geçerliyse onu, değilse varsayılanı kullanır; çalıştırma satırından okunur', () => {
-    const role = { slug: 'testing-reality-checker', division: 'testing' };
+    const role = { slug: 'paid-media-tracking-specialist', division: 'olcumleme' };
     expect(personaForRun(role, 'sales').id).toBe('sales');
     expect(personaForRun(role, 'yok').id).toBe('quality');
     expect(personaForRun(role, null).id).toBe('quality');
