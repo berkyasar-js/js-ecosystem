@@ -2,6 +2,7 @@
 import { createBrowser } from '@jscore/core/supabase/browser';
 import { clearCookie } from '@jscore/core/repo/client';
 import { DEMO_COOKIE, ORG_COOKIE, isSupabaseConfigured } from '@jscore/core/env';
+import { withBase } from '@/lib/base-path';
 
 const WHY: Record<string, string> = {
   forbidden: 'Bu panel yalnızca owner ve org admin rolleri içindir.',
@@ -13,12 +14,12 @@ export function Forbidden({ reason, appUrl }: { reason: string; appUrl: string }
   const out = async () => {
     if (isSupabaseConfigured()) await createBrowser().auth.signOut();
     clearCookie(DEMO_COOKIE); clearCookie(ORG_COOKIE);
-    location.href = '/login';
+    location.href = withBase('/login');
   };
   return (
     <main className="login" id="main">
       <div className="login-card">
-        <img className="logo" src="/brand/jobs-logo-light.svg" alt="Jobs Studio" width={180} height={35} />
+        <img className="logo" src={withBase('/brand/jobs-logo-light.svg')} alt="Jobs Studio" width={180} height={35} />
         <div className="eyebrow">ANA YÖNETİM PANELİ</div>
         <h1>Yetkiniz yok</h1>
         <p className="lead">{WHY[reason] ?? WHY.forbidden}</p>

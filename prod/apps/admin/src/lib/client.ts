@@ -2,10 +2,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { OrgSettings } from '@jscore/contracts';
 import { useSession } from '@/components/session';
+import { withBase } from '@/lib/base-path';
 
 /** JSON fetch; hata gövdesindeki `error` metnini fırlatır. */
 export async function api<T = unknown>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, { ...init, headers: { 'content-type': 'application/json', ...init?.headers }, cache: 'no-store' });
+  const res = await fetch(withBase(url), { ...init, headers: { 'content-type': 'application/json', ...init?.headers }, cache: 'no-store' });
   const j = (await res.json().catch(() => ({}))) as T & { error?: string };
   if (!res.ok) throw new Error(j.error ?? `İşlem başarısız (${res.status})`);
   return j;

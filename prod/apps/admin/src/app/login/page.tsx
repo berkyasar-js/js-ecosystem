@@ -8,6 +8,7 @@ import { setCookie } from '@jscore/core/repo/client';
 import { createBrowser } from '@jscore/core/supabase/browser';
 import { Avatar } from '@/components/avatar';
 import { ChevronRight } from 'lucide-react';
+import { withBase } from '@/lib/base-path';
 
 function LoginInner() {
   const router = useRouter();
@@ -22,12 +23,12 @@ function LoginInner() {
 
   const google = async () => {
     setBusy(true);
-    const { error } = await createBrowser().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/auth/callback?next=${encodeURIComponent(next)}` } });
+    const { error } = await createBrowser().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}${withBase('/auth/callback')}?next=${encodeURIComponent(next)}` } });
     if (error) { setMsg(error.message); setBusy(false); }
   };
   const sendOtp = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setMsg(null);
-    const { error } = await createBrowser().auth.signInWithOtp({ email, options: { shouldCreateUser: false } });
+    const { error } = await createBrowser().auth.signInWithOtp({ email, options: { shouldCreateUser: false, emailRedirectTo: `${location.origin}${withBase('/auth/callback')}?next=${encodeURIComponent(next)}` } });
     setBusy(false);
     if (error) setMsg(error.message); else { setSent(true); setMsg('Kod e-postana gönderildi.'); }
   };
@@ -42,8 +43,8 @@ function LoginInner() {
   return (
     <main className="login" id="main">
       <div className="login-card">
-        <img className="orbit-art login-orbit" src="/brand/orbit-studio.svg" alt="" aria-hidden="true" />
-        <img className="logo" src="/brand/jobs-logo-light.svg" alt="Jobs Studio" width={180} height={35} />
+        <img className="orbit-art login-orbit" src={withBase('/brand/orbit-studio.svg')} alt="" aria-hidden="true" />
+        <img className="logo" src={withBase('/brand/jobs-logo-light.svg')} alt="Jobs Studio" width={180} height={35} />
         <div className="eyebrow">{supa ? 'ANA YÖNETİM PANELİ · GİRİŞ' : 'ANA YÖNETİM PANELİ · DEMO GİRİŞ'}</div>
         <h1>{supa ? 'Yönetim paneli — yalnızca owner ve org admin.' : 'Bir rol seç. Yalnızca owner / org admin girebilir.'}</h1>
         <p className="lead">{supa ? 'Modüller, kullanıcılar, entegrasyonlar, güvenlik ve Yönetim Kurulu burada yönetilir.' : 'Demo giriş — kimlik doğrulama değildir. Rol yalnızca menü, veri kapsamı ve ekran içeriğini değiştirir; veriler yalnızca bu tarayıcıda tutulur.'}</p>

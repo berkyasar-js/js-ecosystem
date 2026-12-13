@@ -1,4 +1,5 @@
 import { initials } from './ui';
+import { withBase } from '@/lib/base-path';
 
 /** Kurgusal ekip portreleri (2×2 sprite). Prototipteki avatar() ile aynı kırpma matematiği. */
 const PORTRAITS: Record<string, number> = { BY: 3, UC: 0, OE: 1, SO: 2, SK: 1, DO: 2, RV: 3, HO: 0, BA: 2, FA: 1 };
@@ -24,7 +25,7 @@ export function Avatar({ id, name, size, className = '' }: { id?: string; name: 
     <span className={`${cls} pt`} title={name}>
       <b className="ini" aria-hidden="true">{ini}</b>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/brand/team-portraits.jpg" alt="" loading="lazy" decoding="async" width={Z * 200} height={Z * 200} style={{ width: `${Z * 200}%`, height: `${Z * 200}%`, left: `${left}%`, top: `${top}%` }} />
+      <img src={withBase('/brand/team-portraits.jpg')} alt="" loading="lazy" decoding="async" width={Z * 200} height={Z * 200} style={{ width: `${Z * 200}%`, height: `${Z * 200}%`, left: `${left}%`, top: `${top}%` }} />
     </span>
   );
 }

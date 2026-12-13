@@ -7,6 +7,7 @@ import { TrelloCard } from './trello-card';
 import { HubSpotCard } from './hubspot-card';
 import { EmailCard } from './email-card';
 import { GoogleCard } from './google-card';
+import { withBase } from '@/lib/base-path';
 
 export default function IntegrationsPage() {
   const { repo, me, mode, bump } = useSession();
@@ -22,7 +23,7 @@ export default function IntegrationsPage() {
       const body = { name: v.name, scopes: v.scopes, expires_in_days: v.days };
       if (mode === 'demo') { const r = await repo!.createToken(body); setFresh({ name: r.token.name, plaintext: r.plaintext }); }
       else {
-        const res = await fetch('/api/admin/tokens', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+        const res = await fetch(withBase('/api/admin/tokens'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
         const j = (await res.json()) as { token?: { name: string }; plaintext?: string; error?: string };
         if (!res.ok || !j.plaintext) throw new Error(j.error ?? 'Anahtar oluşturulamadı');
         setFresh({ name: j.token?.name ?? v.name, plaintext: j.plaintext });
@@ -33,7 +34,7 @@ export default function IntegrationsPage() {
   const revoke = async (id: string) => {
     try {
       if (mode === 'demo') await repo!.revokeToken(id);
-      else { const res = await fetch(`/api/admin/tokens?id=${encodeURIComponent(id)}`, { method: 'DELETE' }); if (!res.ok) throw new Error(((await res.json()) as { error?: string }).error ?? 'İptal edilemedi'); }
+      else { const res = await fetch(withBase(`/api/admin/tokens?id=${encodeURIComponent(id)}`), { method: 'DELETE' }); if (!res.ok) throw new Error(((await res.json()) as { error?: string }).error ?? 'İptal edilemedi'); }
       setErr(null); bump();
     } catch (e) { fail(e); }
   };

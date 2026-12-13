@@ -3,9 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { DEAL_STAGES, DEAL_STAGE_LABELS, HUBSPOT_MODES, HUBSPOT_MODE_LABELS, TOKEN_ADMIN_ROLES, summarizeSyncLog, type DealStage, type HubSpotImportResult, type HubSpotMode, type HubSpotPublicState, type HubSpotTestResult, type SyncLogEntry, type TeamMember } from '@jscore/contracts';
 import { fmtTime } from '@/components/ui';
 import { useSession } from '@/components/session';
+import { withBase } from '@/lib/base-path';
 
 const api = async <T,>(url: string, init?: RequestInit): Promise<T> => {
-  const res = await fetch(url, { ...init, headers: { 'content-type': 'application/json', ...init?.headers } });
+  const res = await fetch(withBase(url), { ...init, headers: { 'content-type': 'application/json', ...init?.headers } });
   const j = (await res.json().catch(() => ({}))) as T & { error?: string };
   if (!res.ok) throw new Error(j.error ?? 'İşlem başarısız');
   return j;

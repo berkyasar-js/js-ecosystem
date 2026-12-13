@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
+import { ACCESS_DENIED_PATH, accessAllowed, parseAllowlist } from '@jscore/contracts/src/access';
 
 export async function middleware(req: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -26,7 +27,13 @@ export async function middleware(req: NextRequest) {
     },
   });
   const { data } = await supabase.auth.getUser();
-  return data.user ? res : toLogin();
+  if (!data.user) return toLogin();
+  // Erken erişim: ACCESS_ALLOWLIST doluysa yalnızca listedeki hesaplar girer.
+  if (!accessAllowed(data.user.email, parseAllowlist(process.env.ACCESS_ALLOWLIST))) {
+    const u = req.nextUrl.clone(); u.pathname = ACCESS_DENIED_PATH; u.search = '';
+    return NextResponse.redirect(u);
+  }
+  return res;
 }
 
 export const config = { matcher: ['/app/:path*'] };

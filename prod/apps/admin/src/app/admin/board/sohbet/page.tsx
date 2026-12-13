@@ -10,6 +10,7 @@ import { useToast } from '@/components/toasts';
 import { Empty, Loading, PageHeader, PRIORITY, fmtTime } from '@/components/ui';
 import { errText } from '@/components/admin-ui';
 import { api, useApi } from '@/lib/client';
+import { withBase } from '@/lib/base-path';
 
 interface Ctx { today: string; projects: Array<{ id: string; name: string; status: string; brand_id: string }>; brands: Array<{ id: string; name: string; client_id: string; status: string }>; employees: Array<{ id: string; code: string | null; name: string; role_title: string }> }
 type Draft = { name: string; text: string; bytes: number };
@@ -296,7 +297,7 @@ function PlanCard({ plan, threadId, messageId, ctx }: { plan: BoardPlan; threadI
           {err && <p role="alert" className="text-sm text-magenta">{err}</p>}
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn btn-primary" disabled={!canApply} onClick={() => void apply()}>{busy ? 'Aktarılıyor…' : `Seçili görevleri sisteme aktar (${n})`}</button>
-            {result && <span className="text-sm text-muted">{result.pending_approval ? <>Onay bekliyor: <a className="underline" href="/admin/agents#approvals">Ajanlar → Ajan onayları</a> (ya da kullanıcı uygulamasında Gelen Kutusu).</> : result.demo ? 'Demo modu — kayıt yazılmadı.' : <>{result.created} görev oluşturuldu → <strong>{result.project_name}</strong>.</>}{result.unmatched_assignees.length > 0 && <> Eşleşmeyen kişi: {result.unmatched_assignees.join(', ')} (atanmadan oluşturuldu).</>}{APP_URL && !result.demo && <> <a className="underline" href={`${APP_URL}/app/tasks`} target="_blank" rel="noreferrer">Görevleri aç</a></>}</span>}
+            {result && <span className="text-sm text-muted">{result.pending_approval ? <>Onay bekliyor: <a className="underline" href={withBase('/admin/agents#approvals')}>Ajanlar → Ajan onayları</a> (ya da kullanıcı uygulamasında Gelen Kutusu).</> : result.demo ? 'Demo modu — kayıt yazılmadı.' : <>{result.created} görev oluşturuldu → <strong>{result.project_name}</strong>.</>}{result.unmatched_assignees.length > 0 && <> Eşleşmeyen kişi: {result.unmatched_assignees.join(', ')} (atanmadan oluşturuldu).</>}{APP_URL && !result.demo && <> <a className="underline" href={`${APP_URL}/app/tasks`} target="_blank" rel="noreferrer">Görevleri aç</a></>}</span>}
           </div>
         </div>
       )}

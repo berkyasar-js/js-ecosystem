@@ -435,6 +435,7 @@ export const mcpCreateTaskDraftArgs = z.object({
 export const mcpProjectStatusArgs = z.object({ project_id: z.string().optional() });
 
 export * from './modules';
+export * from './access';
 export * from './admin';
 export * from './nav';
 

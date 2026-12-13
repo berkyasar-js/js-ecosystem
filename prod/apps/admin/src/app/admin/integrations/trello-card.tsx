@@ -3,9 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { TOKEN_ADMIN_ROLES, TRELLO_MODES, TRELLO_MODE_LABELS, summarizeSyncLog, type TeamMember, type TrelloImportResult, type TrelloMode, type TrelloPublicState } from '@jscore/contracts';
 import { fmtTime } from '@/components/ui';
 import { useSession } from '@/components/session';
+import { withBase } from '@/lib/base-path';
 
 const api = async <T,>(url: string, init?: RequestInit): Promise<T> => {
-  const res = await fetch(url, { ...init, headers: { 'content-type': 'application/json', ...init?.headers } });
+  const res = await fetch(withBase(url), { ...init, headers: { 'content-type': 'application/json', ...init?.headers } });
   const j = (await res.json().catch(() => ({}))) as T & { error?: string };
   if (!res.ok) throw new Error(j.error ?? 'İşlem başarısız');
   return j;

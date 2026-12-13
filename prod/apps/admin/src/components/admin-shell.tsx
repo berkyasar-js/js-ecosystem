@@ -7,6 +7,7 @@ import { ROLE_LABELS } from '@jscore/contracts';
 import { useSession } from './session';
 import { Avatar } from './avatar';
 import { Loading } from './ui';
+import { withBase } from '@/lib/base-path';
 
 export const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? '';
 interface Item { href: string; label: string; icon: LucideIcon }
@@ -49,7 +50,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen lg:grid lg:grid-cols-[256px_1fr]">
       <aside aria-label="Ana Yönetim Paneli" className={`sidebar ${open ? 'fixed inset-0 z-40 flex' : 'hidden'} lg:sticky lg:top-0 lg:flex lg:h-screen`}>
         <div className="flex items-start justify-between">
-          <Link href="/admin" aria-label="Genel bakış"><img className="logo" src="/brand/jobs-logo-light.svg" alt="Jobs Studio" width={168} height={32} /></Link>
+          <Link href="/admin" aria-label="Genel bakış"><img className="logo" src={withBase('/brand/jobs-logo-light.svg')} alt="Jobs Studio" width={168} height={32} /></Link>
           <button className="btn btn-ghost btn-sm text-white lg:hidden" onClick={() => setOpen(false)} aria-label="Menüyü kapat"><X size={16} /></button>
         </div>
         <Link className="wordmark" href="/admin">Yönetim<b>.</b></Link>

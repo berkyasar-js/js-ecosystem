@@ -8,6 +8,7 @@ import { useSession } from '@/components/session';
 import { useAdminSettings } from '@/lib/client';
 import { ApprovalPoliciesEditor } from '@/components/approval-policies';
 import { NotificationRulesEditor } from '@/components/notification-rules';
+import { withBase } from '@/lib/base-path';
 
 type Tab = 'general' | 'nav' | 'approvals' | 'notifications' | 'data';
 
@@ -64,7 +65,7 @@ export default function Organization() {
               )}
               <section className="card border-magenta/40"><h2 className="font-bold text-magenta">Tehlikeli bölge</h2>
                 <p className="mt-1 text-sm text-muted">Organizasyon verisini JSON olarak dışa aktar. Sırlar (entegrasyon anahtarları, token özetleri), maaş ve özlük arşivi dahil edilmez. Her dışa aktarma denetim kaydına yazılır.</p>
-                {mode === 'supabase' ? <a className="btn mt-3 inline-flex" href="/api/admin/export" download>JSON dışa aktar</a> : <p className="mt-2 text-xs text-muted">Dışa aktarma Supabase bağlıyken çalışır.</p>}
+                {mode === 'supabase' ? <a className="btn mt-3 inline-flex" href={withBase('/api/admin/export')} download>JSON dışa aktar</a> : <p className="mt-2 text-xs text-muted">Dışa aktarma Supabase bağlıyken çalışır.</p>}
               </section>
             </>
           )}

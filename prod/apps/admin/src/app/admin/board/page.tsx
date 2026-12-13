@@ -6,6 +6,7 @@ import { Async, Empty, PageHeader, APPROVAL_STATUS, todayFor, useData } from '@/
 import { useSession } from '@/components/session';
 import { CapMeter } from '@/components/cap-meter';
 import { agentRunBody } from '@jscore/core/agents/client';
+import { withBase } from '@/lib/base-path';
 
 const RISK: Record<string, string> = { low: 'chip-ok', medium: 'chip-warn', high: 'chip-bad' };
 const VOTE: Record<string, string> = { yes: 'chip-ok', no: 'chip-bad', abstain: '' };
@@ -24,9 +25,9 @@ export default function BoardPage() {
   const convene = async () => {
     setBusy(true); setErr(null);
     try {
-      const p = await fetch('/api/admin/board/pack');
+      const p = await fetch(withBase('/api/admin/board/pack'));
       if (!p.ok) throw new Error('Veri paketi alınamadı');
-      const res = await fetch('/api/admin/agents/run', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(await agentRunBody(repo, todayFor(mode), { agent: 'chair', input: await p.json() })) });
+      const res = await fetch(withBase('/api/admin/agents/run'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(await agentRunBody(repo, todayFor(mode), { agent: 'chair', input: await p.json() })) });
       const j = (await res.json()) as { output?: BoardProposalOutput; error?: string };
       if (!res.ok || !j.output) throw new Error(j.error ?? 'CHAIR çalışmadı');
       setPack(j.output);
