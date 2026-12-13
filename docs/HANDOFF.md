@@ -25,8 +25,8 @@ Sistem çok şey yapıyor ama bir türlü günlük kullanıma oturmadı. Başlı
 |---|---|
 | GitHub | `berkyasar-js/js-ecosystem`, dal `main` |
 | Vercel ekibi | JS Coding — `team_qIiYAFjoZzibcmoW9dgECGX7` |
-| Kullanıcı uygulaması | `js-ecosystem-app` (`prj_ZzukV7tOHEIXDzVPR1VzBO1hvJpV`), kök `prod/apps/web` → https://js-ecosystem-app.vercel.app |
-| Yönetim paneli | `js-ecosystem-admin` (`prj_vKh2NMiGE7zdVrbtCcOdrRAlKWHB`), kök `prod/apps/admin` → https://js-ecosystem-admin.vercel.app |
+| Kullanıcı uygulaması | `js-ecosystem-app` (`prj_ZzukV7tOHEIXDzVPR1VzBO1hvJpV`), kök `prod/apps/web` → **https://os.jobsstudio.co** (eski: js-ecosystem-app.vercel.app) |
+| Yönetim paneli | `js-ecosystem-admin` (`prj_vKh2NMiGE7zdVrbtCcOdrRAlKWHB`), kök `prod/apps/admin`, `NEXT_PUBLIC_BASE_PATH=/yonetim` → **https://os.jobsstudio.co/yonetim** (web uygulaması bu yolu panele yönlendirir; panelin kendi adresi js-ecosystem-admin.vercel.app/yonetim) |
 | REA stüdyosu | `js-rea-studio` (`prj_zty3CZVIJeIsrn3PpJKj9xiaGjaO`), kök `prod/apps/rea` → https://js-rea-studio.vercel.app |
 | Satış sitesi | `js-workspace-site`, kök `prod/apps/site` → https://js-workspace-site.vercel.app |
 | Eski prototip | `js-ecosystem` (`prj_ytveDvl74H4RWqFofUtouDDyhYZ4`), depo kökündeki statik dosyalar → https://js-ecosystem.vercel.app |
@@ -45,6 +45,11 @@ Sistem çok şey yapıyor ama bir türlü günlük kullanıma oturmadı. Başlı
 - `INTEGRATIONS_ENC_KEY` web ve admin'de **aynı** olmalı (entegrasyon token'ları bu anahtarla AES-GCM şifreli saklanıyor); değiştirilirse bağlı entegrasyonlar yeniden bağlanmalı.
 
 ---
+
+### Alan adı ve erken erişim (13 Aralık 2026)
+- `os.jobsstudio.co`: DNS Hostinger'da (CNAME `os` → Vercel). Panel aynı alan adında `/yonetim` altında; tek oturum iki tarafta geçerli.
+- **Erken erişim:** `ACCESS_ALLOWLIST` (web + admin) yalnızca `batuhan.yasar@jobsstudio.co` ve `info@jobsstudio.co`. Listede olmayan oturum `/erisim-yok` sayfasına düşer. Bu koruma arayüz/panel düzeyindedir; veri düzeyinde (RLS) üyelikler ayrıca askıya alınmadıkça açıktır. Ekibe açmak için değişkeni iki projede de silip yeniden yayınlayın.
+- Supabase Auth Site URL / Redirect URLs ve Google OAuth yönlendirme adresleri yeni alan adına göre güncellenmeli (bkz. açık işler).
 
 ## 3. Yeniden kullanılabilir kod (yeni sisteme taşınmaya değer)
 

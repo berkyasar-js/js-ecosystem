@@ -13,6 +13,10 @@ Ayrıntılı durum, altyapı ve yeniden kurulum planı: **`docs/HANDOFF.md`** �
   - `packages/core` (`@jscore/core`: iş kuralları, entegrasyonlar, bildirim), `contracts` (tipler, modül kataloğu, roller), `schema` (Supabase migration'ları), `agents` (Ajans Ofisi kadrosu), `ai-hub` (Claude/ChatGPT/Gemini), `office-ui` (3B ofis), `prompts`
 - `.claude/agents/*.md` — Ajans Ofisi'nin 101 AI rolü. Bunlar aynı zamanda bu depoda Claude Code alt ajanı olarak yüklenir. Değiştirirsen `npm -w packages/agents run gen` çalıştır (roster.json + prompts.ts üretilir).
 
+## Canlı adresler
+- Kullanıcı uygulaması: https://os.jobsstudio.co · Yönetim paneli: https://os.jobsstudio.co/yonetim (admin uygulaması `NEXT_PUBLIC_BASE_PATH=/yonetim` ile; elle yazılan yollar `withBase()` kullanır).
+- Erken erişim: `ACCESS_ALLOWLIST` doluyken yalnızca listedeki hesaplar girer (bkz. HANDOFF).
+
 ## Komutlar (`prod/` içinde)
 ```
 npm install

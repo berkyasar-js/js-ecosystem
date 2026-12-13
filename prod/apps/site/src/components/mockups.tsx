@@ -8,7 +8,7 @@ function Shell({ active, children, title }: { active: string; children: React.Re
     <div className="mock" role="img" aria-label={`${title} ekranının şematik gösterimi`}>
       <div className="mock-bar">
         <span className="mock-dot" /><span className="mock-dot" /><span className="mock-dot" />
-        <span className="ml-3 rounded-md border border-line bg-nested px-2 py-0.5 text-[10px] text-muted">js-ecosystem-app.vercel.app/app/{active}</span>
+        <span className="ml-3 rounded-md border border-line bg-nested px-2 py-0.5 text-[10px] text-muted">os.jobsstudio.co/app/{active}</span>
         <span className="ml-auto chip chip-ai">⌘K</span>
       </div>
       <div className="grid min-h-[300px] grid-cols-[120px_1fr] md:grid-cols-[150px_1fr]">
@@ -150,7 +150,7 @@ function AdminMock() {
   const rows: Array<[string, boolean]> = [['JS CRM', true], ['JS Finance', true], ['JS Studio', true], ['JS Events', false], ['Dijital İkizler', true], ['JS Hire', false]];
   return (
     <div className="mock" role="img" aria-label="Ana Yönetim Paneli ekranının şematik gösterimi">
-      <div className="mock-bar"><span className="mock-dot" /><span className="mock-dot" /><span className="mock-dot" /><span className="ml-3 rounded-md border border-line bg-nested px-2 py-0.5 text-[10px] text-muted">js-ecosystem-admin.vercel.app/admin/modules</span></div>
+      <div className="mock-bar"><span className="mock-dot" /><span className="mock-dot" /><span className="mock-dot" /><span className="ml-3 rounded-md border border-line bg-nested px-2 py-0.5 text-[10px] text-muted">os.jobsstudio.co/yonetim/admin/modules</span></div>
       <div className="grid min-h-[300px] grid-cols-[130px_1fr]">
         <aside className="mock-side">{['Genel bakış', 'Kurulum', 'Modüller & Özellikler', 'Kullanıcılar & Roller', 'Çalışanlar', 'Entegrasyonlar', 'Otomasyonlar', 'Ajanlar & Maliyet', 'Yönetim Kurulu', 'Denetim kaydı', 'Güvenlik', 'Organizasyon'].map((x, i) => <div key={x} className={`mock-nav ${i === 2 ? 'on' : ''}`}><i />{x}</div>)}</aside>
         <div className="p-3 md:p-4">

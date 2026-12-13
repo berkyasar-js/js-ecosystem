@@ -38,7 +38,7 @@ export const PUT = adminRoute(async (ctx, req) => {
 export const POST = adminRoute(async (ctx) => {
   const sb = requireService(ctx); if (isResponse(sb)) return sb;
   if (!ctx.email) return ok({ error: 'Oturumun e-posta adresi yok' }, 400);
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://js-ecosystem-app.vercel.app';
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://os.jobsstudio.co';
   const { data: org } = await sb.from('organizations').select('name').eq('id', ctx.orgId).maybeSingle();
   const m = renderInstantEmail({ kind: 'system', title: 'Deneme e-postası', body: 'E-posta sağlayıcısı çalışıyor. Bu ileti Ana Yönetim Paneli → Entegrasyonlar → E-posta’dan gönderildi.', href: '/app/profile?tab=notifications' }, { appUrl, orgName: org?.name ?? 'Organizasyon', recipientName: ctx.email, preferencesUrl: `${appUrl}/app/profile?tab=notifications` });
   const { send, status } = await resolveOrgSender(sb, ctx.orgId);

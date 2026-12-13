@@ -31,7 +31,7 @@ export async function runNotifyJobs(sb: SupabaseClient, deps: JobDeps = {}): Pro
   const now = deps.now ?? (() => new Date().toISOString());
   /** `deps.send` verilmezse org başına sağlayıcı çözülür (Gmail posta kutusu / Resend / günlük — settings.notifications.email_provider). */
   const defaultSend = deps.send;
-  const appUrl = deps.appUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? 'https://js-ecosystem-app.vercel.app';
+  const appUrl = deps.appUrl ?? process.env.NEXT_PUBLIC_APP_URL ?? 'https://os.jobsstudio.co';
   const secret = deps.secret ?? process.env.JSCORE_WEBHOOK_SECRET ?? '';
   const only = new Set<NotifyJob>(deps.only ?? ['instant', 'due', 'trello', 'digest']);
   const rep: JobReport = { orgs: 0, instant: { checked: 0, sent: 0, skipped: 0, digest: 0, errors: 0 }, due: { notified: 0 }, trello: { notified: 0 }, digest: { sent: 0, skipped: 0, errors: 0 }, errors: [] };
